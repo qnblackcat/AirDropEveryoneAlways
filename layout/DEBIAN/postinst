@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+PATH=/var/jb/usr/bin:/var/jb/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+
+case "${1:-}" in
+    configure)
+        if command -v killall >/dev/null 2>&1; then
+            killall -TERM sharingd || true
+            killall -TERM Preferences 2>/dev/null || true
+        else
+            echo "AirDropEveryoneAlways: restart sharingd or reboot to load the hook." >&2
+        fi
+        ;;
+esac
+exit 0

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+PATH=/var/jb/usr/bin:/var/jb/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+
+case "${1:-}" in
+    remove|purge)
+        if command -v defaults >/dev/null 2>&1; then
+            su mobile -c "defaults delete com.apple.sharingd OverrideTimeLimitEveryoneMode" >/dev/null 2>&1 || true
+            su mobile -c "defaults delete com.apple.sharingd AirDropEveryoneAlwaysWantsEveryone" >/dev/null 2>&1 || true
+        else
+            echo "AirDropEveryoneAlways: no defaults tool; its keys in com.apple.sharingd (if any) were left in place." >&2
+        fi
+        if command -v killall >/dev/null 2>&1; then
+            killall -TERM sharingd || true
+            killall -TERM Preferences 2>/dev/null || true
+        else
+            echo "AirDropEveryoneAlways: restart sharingd or reboot to unload the hook." >&2
+        fi
+        ;;
+esac
+exit 0

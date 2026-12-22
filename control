@@ -1,0 +1,9 @@
+Package: com.qn.airdropeveryonealways
+Name: AirDropEveryoneAlways
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Disable the AirDrop Everyone time limit and drop the "10 Minutes" menu title
+Maintainer: Qn <qnblackcat@gmail.com>
+Author: Qn <qnblackcat@gmail.com>
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 16.0)
